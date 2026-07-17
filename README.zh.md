@@ -2,7 +2,7 @@
 
 **让 AI 代理动手之前，先去找参考。**
 
-一个极轻量的规则 + skill，适用于 Claude Code（以及任何读 markdown 规则的代理 CLI）。它在"我们来做 X"和"开始做 X"之间插入一个便宜的步骤：找**一对**现有方案、对照、抽出可迁移的结构——然后才动工。
+一个适配任何 AI 编码代理的极轻量规则——Claude Code、Cursor、Copilot、Windsurf，或任何读 markdown 指令的工具——外加一个给 Claude 用户的可选 skill。它在"我们来做 X"和"开始做 X"之间插入一个便宜的步骤：找**一对**现有方案、对照、抽出可迁移的结构——然后才动工。
 
 [English →](README.md)
 
@@ -31,23 +31,23 @@ AI 生成界面和架构很快，但从白纸出发的产出注定平庸——�
 
 ## 安装
 
-**方式 A — 规则（轻量引线，常驻生效）**
+### 规则——任何 AI 代理都能用
 
-把 [`rules/reference-first.zh.md`](rules/reference-first.zh.md)（或[英文版](rules/reference-first.md)）复制到：
+[`rules/reference-first.zh.md`](rules/reference-first.zh.md)（或[英文版](rules/reference-first.md)）就是普通 markdown，丢进你的工具存放常驻指令的地方：
 
-- Claude Code：项目的 `.claude/rules/`，或粘贴进 `CLAUDE.md`
-- 其他代理工具：放进它读规则的地方（`AGENTS.md`、`.cursor/rules/`、系统提示）——就是普通 markdown
+| 工具 | 放哪 |
+|------|------|
+| Claude Code | `.claude/rules/`，或粘进 `CLAUDE.md` |
+| Cursor | `.cursor/rules/` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Windsurf / Cline / Aider / … | 你的规则或指令文件 |
+| 任何聊天框 | 会话开头粘一下即可 |
 
-**方式 B — Skill（完整方法，按需加载）**
+### Skill——给 Claude 用户的加料版
 
-把 [`skills/reference-first/`](skills/reference-first/) 文件夹复制到：
+如果你的工具支持 Anthropic 的 Agent Skills 格式（Claude Code、Claude 各端），把 [`skills/reference-first/`](skills/reference-first/) 文件夹复制到 `~/.claude/skills/`（所有项目）或 `.claude/skills/`（仅当前项目）。它装的是完整协议——查询词模板、防固着护栏、对照清单——而且按需加载，只在真出现"做新东西"任务时才触发。别的工具不会自动加载这个格式，用规则就行。
 
-- `~/.claude/skills/`（所有项目可用），或
-- `.claude/skills/`（仅当前项目）
-
-**推荐组合**：规则当常驻引线，skill 装完整方法（查询词模板、防固着护栏、对照问题清单）。两者都装时，规则先触发、skill 承载方法。
-
-**验证装没装上**：下次你让代理做新东西，它的第一反应应该是「参考侦察建议」而不是代码。随时说「跳过参考」可以绕过。
+**验证装没装上**：下次你让代理做新东西，它的第一反应应该是「参考侦察建议」而不是直接写代码。随时说「跳过参考」可以绕过。
 
 ## 搭配使用
 

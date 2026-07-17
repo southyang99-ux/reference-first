@@ -2,7 +2,7 @@
 
 **Make your AI agent scout references before it builds.**
 
-A tiny rule + skill for Claude Code (and any agent CLI that reads markdown rules) that inserts one cheap step between "let's build X" and building X: find a **pair** of existing solutions, compare them, extract what transfers — then build.
+A tiny rule that works with any AI coding agent — Claude Code, Cursor, Copilot, Windsurf, or anything that reads markdown instructions — plus an optional skill for Claude users. It inserts one cheap step between "let's build X" and building X: find a **pair** of existing solutions, compare them, extract what transfers — then build.
 
 [中文说明 →](README.zh.md)
 
@@ -31,23 +31,23 @@ Then it builds.
 
 ## Install
 
-**Option A — Rule (lightweight tripwire, always on)**
+### The rule — works with any AI agent
 
-Copy [`rules/reference-first.md`](rules/reference-first.md) (or the [Chinese version](rules/reference-first.zh.md)) into:
+[`rules/reference-first.md`](rules/reference-first.md) (or the [Chinese version](rules/reference-first.zh.md)) is plain markdown. Drop it wherever your tool keeps standing instructions:
 
-- Claude Code: `.claude/rules/` in your project, or paste into `CLAUDE.md`
-- Any other agent tool: wherever it reads rules from (`AGENTS.md`, `.cursor/rules/`, system prompt) — it's plain markdown
+| Tool | Where |
+|------|-------|
+| Claude Code | `.claude/rules/`, or paste into `CLAUDE.md` |
+| Cursor | `.cursor/rules/` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Windsurf / Cline / Aider / … | your rules or instructions file |
+| Any chat window | paste it at the top of the session |
 
-**Option B — Skill (full method, loads on demand)**
+### The skill — a bonus for Claude users
 
-Copy the [`skills/reference-first/`](skills/reference-first/) folder into:
+If your tool supports Anthropic's Agent Skills format (Claude Code, Claude apps), copy the [`skills/reference-first/`](skills/reference-first/) folder into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). It carries the fuller protocol — query templates, fixation guardrails, comparison checklist — and loads on demand, only when a build task shows up. Other tools don't auto-load this format, so just use the rule.
 
-- `~/.claude/skills/` (available in all projects), or
-- `.claude/skills/` (this project only)
-
-**Recommended combo**: install the rule as the always-on tripwire; add the skill when you want the fuller protocol (query templates, fixation guardrails, comparison questions). If both are installed, the rule fires first and the skill carries the method.
-
-**To verify it's working**: next time you ask the agent to build something new, it should open with a Reference Scouting Brief instead of code. Say "skip references" to bypass it at any time.
+**To verify it's working**: next time you ask your agent to build something new, it should open with a Reference Scouting Brief instead of jumping to code. Say "skip references" to bypass it any time.
 
 ## Pairs well with
 
