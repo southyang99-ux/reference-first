@@ -40,6 +40,7 @@ Then it builds.
 | Claude Code | `.claude/rules/`, or paste into `CLAUDE.md` |
 | Cursor | `.cursor/rules/` |
 | GitHub Copilot | `.github/copilot-instructions.md` |
+| OpenAI Codex | `AGENTS.md` |
 | Windsurf / Cline / Aider / … | your rules or instructions file |
 | Any chat window | paste it at the top of the session |
 

@@ -40,6 +40,7 @@ AI 生成界面和架构很快，但从白纸出发的产出注定平庸——�
 | Claude Code | `.claude/rules/`，或粘进 `CLAUDE.md` |
 | Cursor | `.cursor/rules/` |
 | GitHub Copilot | `.github/copilot-instructions.md` |
+| OpenAI Codex | `AGENTS.md` |
 | Windsurf / Cline / Aider / … | 你的规则或指令文件 |
 | 任何聊天框 | 会话开头粘一下即可 |
 
